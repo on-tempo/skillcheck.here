@@ -151,3 +151,7 @@
 .community-ranking small { color: #a6bbb7; line-height: 1.6; }
 .contribution-panel { margin: 20px 0; }
 .contribution-panel button:disabled { opacity: .55; cursor: default; }
+
+#result-boss { scroll-margin-top: 1rem; }
+#result-boss:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.share-actions button:disabled { opacity: .5; cursor: default; }

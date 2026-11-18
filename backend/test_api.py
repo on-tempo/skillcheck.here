@@ -18,7 +18,7 @@ import app as backend, db
 
 c = TestClient(backend.app)
 assert c.get("/healthz").json() == {"ok": True, "storage": "sqlite"}
-assert c.get("/").status_code == 200 and "skillissue" in c.get("/").text
+assert c.get("/").status_code == 200 and "skillcheck" in c.get("/").text
 html = c.get("/").text
 scripts = re.findall(r'<script[^>]+src="([^"]+)"', html)
 styles = re.findall(r'<link[^>]+href="([^"]+\.css)"', html)

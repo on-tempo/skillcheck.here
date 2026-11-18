@@ -23,7 +23,7 @@ Python 가상환경이 꺼져 있으면 프로젝트 루트에서 먼저 `source
 uvicorn app:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
-http://localhost:8000 에서 React 화면과 Reveal 제출이 모두 동작하면 통합 성공입니다. 이 확인에는 Vite 서버가 필요하지 않습니다.
+http://localhost:8000 에서 React 화면, Reveal 조회와 Contribute 저장이 모두 동작하면 통합 성공입니다. 이 확인에는 Vite 서버가 필요하지 않습니다.
 
 개발할 때는 계속 Vite 5173 + API 8000을 사용할 수 있습니다. 8000의 정적 화면은 마지막 `npm run build` 시점의 결과이고, 개발 중 최신 화면은 5173에서 확인합니다. 아직 빌드가 없어도 개발용 API는 실행되지만 8000의 메인 화면은 404가 나올 수 있습니다. 프로덕션에서는 빌드 누락 시 시작을 거부합니다.
 
@@ -38,7 +38,7 @@ git commit -m "Build React assets for FastAPI deployment"
 git push origin main
 ```
 
-GitHub 저장소의 Actions에서 `Build and test`를 확인합니다. 타입 검사, React 빌드, SQLite API 검사, Docker 빌드, 컨테이너 안 API 검사를 실행합니다. 실제 PostgreSQL과 Railway 네트워크 동작까지 검사하는 것은 아닙니다.
+GitHub 저장소의 Actions에서 `Build and test`를 확인합니다. 타입 검사, React 빌드, SQLite API 검사, PostgreSQL 18 통합 검사, Docker 및 백업 검사를 실행합니다. 운영 Railway 네트워크와 실제 S3 복구는 별도로 확인해야 합니다.
 
 ## Railway에 연결
 
@@ -59,12 +59,9 @@ GitHub 저장소의 Actions에서 `Build and test`를 확인합니다. 타입 �
 
 ## 공개 전 확인
 
-- `web/index.html`의 canonical/OG 도메인 `https://skillissue.gg/`를 실제 사용할 도메인으로 수정합니다.
+- canonical/OG 주소는 `https://skillcheck.here/`입니다. Railway에 커스텀 도메인을 추가하고 Porkbun DNS에 Railway가 안내하는 레코드를 등록해야 실제 접속됩니다. HTTPS 인증서 발급 완료도 확인합니다.
 - 로컬 SQLite 데이터는 자동으로 PostgreSQL에 이전되지 않습니다.
-- `TRUST_PROXY_HEADERS`는 검증 전 기본값 0을 유지합니다. 프록시가 전달 헤더를 안전하게 덮어쓰는지 확인한 뒤 필요에 따라 설정합니다. 같은 브라우저를 다른 네트워크에서 사용해 `/api/whoami` 값이 적절히 달라지는지 확인합니다.
-- 첫 운영은 웹 복제본 1개로 시작합니다. DB 스키마 생성·제출 제한의 동시성 강화는 별도 작업입니다.
+- `TRUST_PROXY_HEADERS`는 검증 전 기본값 0을 유지합니다. 프록시가 전달 헤더를 안전하게 덮어쓰는지 확인한 뒤 필요에 따라 설정합니다. 방문자 식별은 서명된 쿠키를 사용하므로 네트워크가 바뀌어도 같은 쿠키를 유지하면 동일 방문자로 취급합니다.
+- PostgreSQL에서는 초기 스키마 생성과 방문자별 제출에 advisory lock을 사용합니다. CI가 중복 제출 및 마지막 할당량의 동시 요청을 검사합니다.
 - 이 변경 파일 전달 과정에서 Git push, Railway 계정 설정 또는 실제 배포를 대신 실행하지 않았습니다.
 
-## 이 전달본에서 확인한 것
-
-React 타입 검사·프로덕션 빌드, 빌드 파일 제공, 원본 소스 404, API 저장·점수·중복·제출 제한·14개 보스·기존 ID 호환 검사를 로컬 SQLite로 통과했습니다. 로컬 Docker 엔진이 실행되지 않아 Docker 이미지 자체와 실제 Railway·PostgreSQL 배포는 미검증입니다. CI에 Docker 빌드와 컨테이너 검사를 포함했습니다.

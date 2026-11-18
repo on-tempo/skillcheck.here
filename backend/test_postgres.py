@@ -110,7 +110,22 @@ def main():
                 assert separate == {'status': 'collecting', 'n': 0, 'min_n': 20}
             with psycopg.connect(os.environ['DATABASE_URL']) as observer:
                 assert observer.execute('SELECT COUNT(*) FROM submissions').fetchone()[0] == 60
-            print('PostgreSQL: persistence, duplicate race, quota race, free lookup and cohort isolation passed.')
+            # Exercise the real parameterized LIKE query through psycopg.
+            from detect import build_features
+            conn = db.connect()
+            try:
+                features = build_features(conn)
+                assert len(features) == 1
+                assert int(features.iloc[0]['n']) == 60
+                conn.execute("UPDATE submissions SET flag_reason = ?", ('ml:review',))
+                assert int(build_features(conn).iloc[0]['n']) == 60
+                conn.execute("UPDATE submissions SET flag_reason = ?", ('manual',))
+                assert build_features(conn).empty
+                # Leave the API fixtures unchanged.
+                conn.execute("ROLLBACK")
+            finally:
+                conn.close()
+            print('PostgreSQL: persistence, races, rankings and anomaly feature query passed.')
         finally:
             # Only the randomly named schema created by this test is removed.
             admin.execute(sql.SQL('DROP SCHEMA {} CASCADE').format(sql.Identifier(schema)))

@@ -25,9 +25,18 @@ function rankingText(data: unknown): string {
 
 export function ScoreApp() {
   const [initial] = useState(initialRecord);
-  const [draft, setDraft] = useState(() => draftOf(initial.run));
+  const [draft, setDraft] = useState<Draft>(() => ({
+    ...draftOf(initial.run),
+    heals: initial.shared ? String(initial.run.heals) : '',
+    revives: initial.shared ? String(initial.run.revives) : '',
+    cleared: false,
+  }));
   const [record, setRecord] = useState(initial.run);
-  const [label, setLabel] = useState(initial.shared ? 'SHARED RECORD · UNVERIFIED' : 'EXAMPLE RECORD');
+  const [source, setSource] = useState<'shared' | 'example' | 'own'>(initial.shared ? 'shared' : 'example');
+  const [edited, setEdited] = useState(false);
+  const canShare = source !== 'example' && !edited;
+  const label = { shared: 'SHARED RECORD', example: 'EXAMPLE RECORD', own: 'YOUR VICTORY RECORD' }[source];
+  const heading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState(initial.error);
   const [rank, setRank] = useState('Reveal your record to compare with the community.');
   const [pending, setPending] = useState(false);
@@ -37,15 +46,27 @@ export function ScoreApp() {
   const [canContribute, setCanContribute] = useState(false);
   const [contribution, setContribution] = useState('');
   const [contributing, setContributing] = useState(false);
-  const currentKey = useRef('');
+  const revision = useRef(0);
   const busy = useRef(false);
   const controller = useRef<AbortController | null>(null);
   const result = evaluate(record);
   useEffect(() => () => controller.current?.abort(), []);
 
+  useEffect(() => {
+    if (source !== 'own') return;
+    heading.current?.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      heading.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [record, source]);
+
   function update(patch: Partial<Draft>) {
+    revision.current += 1;
+    setEdited(true);
+    setFallbackLink('');
+    setContribution('');
+    setShareStatus('');
     setDraft(previous => ({ ...previous, ...patch }));
-    setLabel('CHANGES PENDING · REVEAL AGAIN');
     setError('');
     setCanContribute(false);
   }
@@ -62,12 +83,12 @@ export function ScoreApp() {
       return;
     }
     setRecord(run);
-    setLabel('YOUR VICTORY RECORD');
+    setSource('own');
+    setEdited(false);
     setError('');
     setShareStatus('');
     setFallbackLink('');
-    const key = JSON.stringify(run);
-    currentKey.current = key;
+    revision.current += 1;
     setCanContribute(true);
     setContribution('');
     controller.current?.abort();
@@ -96,10 +117,11 @@ export function ScoreApp() {
   }
 
   async function contribute() {
-    if (busy.current || !canContribute) return;
+    if (busy.current || !canContribute || !canShare) return;
     busy.current = true;
     setContributing(true);
     const run = record;
+    const submittedRevision = revision.current;
     const key = JSON.stringify(run);
     // This POST owns the newest ranking for this record.
     controller.current?.abort();
@@ -117,7 +139,7 @@ export function ScoreApp() {
       if (!response.ok) throw Error('Could not save. Your score and card are still available.');
       const data = await response.json();
       const text = rankingText(data);
-      if (currentKey.current === key) {
+      if (revision.current === submittedRevision) {
         setRank(text);
         setCanContribute(false);
         setContribution(data.submission === 'duplicate'
@@ -125,7 +147,7 @@ export function ScoreApp() {
           : 'Record contributed. Thank you!');
       }
     } catch (cause) {
-      if (currentKey.current === key) setContribution(
+      if (revision.current === submittedRevision) setContribution(
         cause instanceof Error && cause.name !== 'AbortError' ? cause.message
           : 'Save timed out. Retry safely; identical records are counted once.');
     } finally {
@@ -136,19 +158,23 @@ export function ScoreApp() {
   }
 
   async function share() {
+    if (!canShare) return;
+    const sharedRevision = revision.current;
     const link = recordLink(record);
     try {
       await navigator.clipboard.writeText(link);
+      if (revision.current !== sharedRevision) return;
       setFallbackLink('');
       setShareStatus('Record link copied.');
     } catch {
+      if (revision.current !== sharedRevision) return;
       setFallbackLink(link);
       setShareStatus('Copy the link below.');
     }
   }
 
   async function save() {
-    if (saving) return;
+    if (saving || !canShare) return;
     setSaving(true);
     try {
       await downloadCard(record, result, rank);
@@ -209,8 +235,8 @@ export function ScoreApp() {
         </form>
       </div>
       <div className="output-panel">
-        <div className="section-label"><span>02 — THE PROOF</span><span>{label}</span></div>
-        <ResultCard run={record} result={result} rank={rank} />
+        <div className="section-label"><span>02 — THE PROOF</span><span>{edited && source !== 'example' ? 'PREVIOUS RESULT' : label}</span></div>
+        <ResultCard run={record} result={result} rank={rank} heading={heading} example={source === 'example'} />
         <div className="explanation">
           <h3>Behind your grade</h3>
           <p>100 base points − {record.heals} healing uses × 5 − {record.revives} resurrections × 15 = {result.score} points{result.score === 0 ? ' (minimum 0)' : ''}. Grade {result.grade}.</p>
@@ -223,9 +249,12 @@ export function ScoreApp() {
           <p className="fine">Only contribute a real completed rematch. Up to 60 new records per browser per hour by default; exact repeats count once within 24 hours.</p>
           <p role="status">{contribution}</p>
         </div>
+        {!canShare && <p className="fine" role="status">{source === 'example'
+          ? 'Enter your clear and select Reveal to share your own card.'
+          : 'Your inputs changed. Reveal the updated result to share it.'}</p>}
         <div className="share-actions">
-          <button type="button" onClick={save} disabled={saving}>{saving ? 'Creating image…' : '↓ Download card'}</button>
-          <button type="button" onClick={share}>↗ Copy record link</button>
+          <button type="button" onClick={save} disabled={!canShare || saving}>{saving ? 'Creating image…' : '↓ Download card'}</button>
+          <button type="button" onClick={share} disabled={!canShare}>↗ Copy record link</button>
         </div>
         <p role="status" className="fine">{shareStatus}</p>
         {fallbackLink && <input aria-label="Record link" readOnly value={fallbackLink} onFocus={e => e.target.select()} style={{ width: '100%' }} />}

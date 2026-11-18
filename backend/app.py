@@ -31,7 +31,7 @@ if MAX_PER_HOUR < 1 or RETENTION_DAYS < 1:
     raise RuntimeError("MAX_PER_HOUR and RETENTION_DAYS must be positive.")
 COOKIE = "skillissue_visitor"
 COOKIE_AGE = 30 * 86400
-app = FastAPI(title="skillissue.gg", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="skillcheck.here", docs_url=None, redoc_url=None, openapi_url=None)
 origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 if origins:
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,

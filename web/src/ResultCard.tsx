@@ -1,9 +1,10 @@
+import type { RefObject } from 'react';
 import type { Run, Result } from '../scoring.mjs';
 import mark from '../moon-katana-mark.svg';
 import { badges, toolsLine } from './run';
 
-export function ResultCard({ run, result, rank }: {
-  run: Run; result: Result; rank: string;
+export function ResultCard({ run, result, rank, heading, example }: {
+  run: Run; result: Result; rank: string; heading: RefObject<HTMLHeadingElement | null>; example: boolean;
 }) {
   const top = rank.match(/^Top (\d+)%/);
   const collecting = rank.match(/Rankings unlock at (\d+) records.*\((\d+) so far\)/);
@@ -13,8 +14,8 @@ export function ResultCard({ run, result, rank }: {
         <span>SEKIRO / REFLECTION OF STRENGTH</span>
         <img className="seal" src={mark} alt="Katana and full moon" />
       </div>
-      <p className="card-kicker">A VICTORY EARNED</p>
-      <h2 id="result-boss">{result.boss}</h2>
+      <p className="card-kicker">{example ? 'EXAMPLE CARD' : 'A VICTORY EARNED'}</p>
+      <h2 id="result-boss" ref={heading} tabIndex={-1} aria-label={`${result.boss}, grade ${result.grade}, ${result.score} points`}>{result.boss}</h2>
       <div className="grade-line">
         <span id="grade">{result.grade}</span>
         <div><strong>{result.title}</strong><p>Performance grade · Prototype rules v0.1</p></div>
@@ -32,7 +33,7 @@ export function ResultCard({ run, result, rank }: {
         <p>{rank}</p>
         <small>Same boss · {run.charmless ? 'Charmless' : 'With charm'} · {run.bell ? 'Demon Bell' : 'No bell'}<br />Record ranking, not a verified player ranking.</small>
       </div>
-      <div className="card-bottom"><span>skillissue.gg</span><span>SELF-REPORTED · UNVERIFIED</span></div>
+      <div className="card-bottom"><span>skillcheck.here</span><span>SELF-REPORTED · UNVERIFIED</span></div>
     </article>
   );
 }

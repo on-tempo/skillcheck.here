@@ -45,14 +45,14 @@ export async function downloadCard(run: Run, result: Result, rank: string): Prom
   context.fillText('Self-reported · Unverified / Provisional rules, not a global player ranking', 70, 645);
   context.fillStyle = '#e4ece1';
   context.font = 'bold 28px Arial';
-  context.fillText('skillissue.gg', 70, 720);
+  context.fillText('skillcheck.here', 70, 720);
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(value => value ? resolve(value) : reject(Error('Image creation failed.')), 'image/png');
   });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `skillissue-${run.boss}-${result.grade}.png`;
+  link.download = `skillcheck-${run.boss}-${result.grade}.png`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

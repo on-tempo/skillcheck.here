@@ -1,8 +1,8 @@
-# skillissue.gg — Sekiro
+# skillcheck.here — Sekiro
 
 A full-stack web app for recording, assessing, and sharing Sekiro boss victories. Enter your clear conditions, see how the grade was calculated, and compare your record with submissions for the same boss and challenge settings.
 
-**[Open the app](https://skillissue-sekiro-production.up.railway.app/)**
+**[Open the app](https://skillcheck.here/)**
 
 ## Features
 

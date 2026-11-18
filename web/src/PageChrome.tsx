@@ -4,7 +4,7 @@ export function Header() {
   return (
     <header>
       <a className="brand" href="./">
-        skillissue<span>.gg</span>
+        skillcheck<span>.here</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="#challenge">Create a record</a>
@@ -48,7 +48,7 @@ export function Footer() {
   return (
     <footer>
       <a className="brand" href="./">
-        skillissue<span>.gg</span>
+        skillcheck<span>.here</span>
       </a>
       <p>
         Unofficial fan project. Not affiliated with FromSoftware or Activision.{' '}

@@ -39,7 +39,8 @@ def build_features(conn) -> pd.DataFrame:
     ]
     rows_ = conn.execute(
         "SELECT " + ", ".join(cols) + " FROM submissions "
-        "WHERE flag_reason IS NULL OR flag_reason='ml' OR flag_reason LIKE 'ml:%'"
+        "WHERE flag_reason IS NULL OR flag_reason='ml' OR flag_reason LIKE ?",
+        ("ml:%",),
     ).fetchall()
     df = pd.DataFrame(rows_, columns=cols)
     rows = []
