@@ -47,25 +47,43 @@ def main():
         try:
             import app as backend
             import db
+            import usage
             run = dict(boss='isshin', heals=2, revives=0, charmless=False,
                        bell=False, prosthetic=True, art=False, cleared=True)
 
+            # Exercise an upgrade of the previous schema with no version field.
+            with psycopg.connect(os.environ['DATABASE_URL']) as seed:
+                seed.execute(db._PG[0])
+                seed.execute("""INSERT INTO submissions
+                    (ts,device,boss,heals,revives,charmless,bell,prosthetic,art,score)
+                    VALUES (0,'legacy','isshin',2,0,0,0,0,0,90)""")
             # Concurrent first connections exercise schema initialization too.
             def connect_once(_):
                 conn = db.connect()
                 try:
                     assert conn.pg
-                    assert conn.execute('SELECT COUNT(*) FROM submissions').fetchone()[0] == 0
+                    assert conn.execute('SELECT score, scoring_version FROM submissions').fetchall() == [(90, None)]
                 finally:
                     conn.close()
             with ThreadPoolExecutor(max_workers=8) as pool:
                 list(pool.map(connect_once, range(8)))
+            with psycopg.connect(os.environ['DATABASE_URL']) as seed:
+                seed.execute("DELETE FROM submissions WHERE device='legacy'")
+
+            analytics = db.connect()
+            try:
+                analytics.execute("INSERT INTO usage_counts VALUES(?,?,?,?,?)",
+                                  (1,"fixture","score_calculated","isshin",2))
+                summary = usage.report(analytics,7,1)
+                assert summary["visitors"] == 1 and summary["daily"][-1]["scores"] == 2
+            finally:
+                analytics.close()
 
             with TestClient(backend.app) as client:
                 assert client.get('/healthz').json() == {'ok': True, 'storage': 'postgresql'}
                 first = client.post('/api/submit', json=run)
                 assert first.status_code == 200, first.text
-                assert first.json()['score'] == 90
+                assert first.json()['score'] == 94
                 assert first.json()['submission'] == 'saved'
                 repeat = client.post('/api/submit', json=run)
                 assert repeat.json()['submission'] == 'duplicate'
@@ -73,7 +91,7 @@ def main():
 
             # Check persistence through a separate physical connection.
             with psycopg.connect(os.environ['DATABASE_URL']) as observer:
-                assert observer.execute('SELECT score FROM submissions').fetchall() == [(90,)]
+                assert observer.execute('SELECT score, scoring_version FROM submissions').fetchall() == [(94, 2)]
 
             def race(payloads):
                 barrier = Barrier(len(payloads))
@@ -101,12 +119,12 @@ def main():
             with TestClient(backend.app) as client:
                 client.cookies.set(backend.COOKIE, cookie)
                 assert client.post('/api/submit', json=run).json()['submission'] == 'duplicate'
-                ranking = client.get('/api/percentile', params={'boss': 'isshin', 'score': 90}).json()
+                ranking = client.get('/api/percentile', params={'boss': 'isshin', 'score': 94}).json()
                 assert ranking['status'] == 'ok' and ranking['n'] == 60, ranking
                 assert ranking['top_percent'] == 2, ranking
                 for _ in range(5):
-                    assert client.get('/api/percentile', params={'boss': 'isshin', 'score': 0}).json()['top_percent'] == 32
-                separate = client.get('/api/percentile', params={'boss': 'isshin', 'score': 90, 'charmless': True}).json()
+                    assert client.get('/api/percentile', params={'boss': 'isshin', 'score': 0}).json()['top_percent'] == 55
+                separate = client.get('/api/percentile', params={'boss': 'isshin', 'score': 94, 'charmless': True}).json()
                 assert separate == {'status': 'collecting', 'n': 0, 'min_n': 20}
             with psycopg.connect(os.environ['DATABASE_URL']) as observer:
                 assert observer.execute('SELECT COUNT(*) FROM submissions').fetchone()[0] == 60

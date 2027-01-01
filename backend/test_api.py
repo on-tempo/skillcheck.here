@@ -16,6 +16,22 @@ os.environ["ALLOWED_ORIGINS"] = "http://localhost:4173"
 from fastapi.testclient import TestClient
 import app as backend, db
 
+# Start with an unversioned database and a real legacy record.
+import sqlite3
+migration_path = str(Path(os.environ["DB_PATH"]).with_name("legacy.db"))
+legacy = sqlite3.connect(migration_path)
+legacy.execute(db._SQLITE[0])
+legacy.execute("""INSERT INTO submissions
+    (ts,device,boss,heals,revives,charmless,bell,prosthetic,art,score)
+    VALUES (0,'legacy','isshin',2,0,0,0,0,0,90)""")
+legacy.commit()
+legacy.close()
+for _ in range(2):
+    db._initialised.discard(migration_path)
+    migrated = db.connect(migration_path)
+    assert migrated.execute("SELECT score, scoring_version FROM submissions").fetchall() == [(90,None)]
+    migrated.close()
+
 c = TestClient(backend.app)
 assert c.get("/healthz").json() == {"ok": True, "storage": "sqlite"}
 assert c.get("/").status_code == 200 and "skillcheck" in c.get("/").text
@@ -46,11 +62,12 @@ ok = dict(
 
 r = c.post("/api/submit", json=ok)
 assert r.status_code == 200, r.text
-assert r.json()["score"] == 90 and r.json()["percentile"]["status"] == "collecting"
+assert r.json()["scoring_version"] == 2
+assert r.json()["score"] == 94 and r.json()["percentile"]["status"] == "collecting"
 # Exact repeat succeeds without another row.
 assert c.post("/api/submit", json=ok).json()["submission"] == "duplicate"
 conn = db.connect()
-assert conn.execute("SELECT COUNT(*) FROM submissions").fetchone()[0] == 1
+assert conn.execute("SELECT score, scoring_version FROM submissions").fetchall() == [(94,2)]
 # The cookie survives changing proxy headers and user agent.
 identity = c.get("/api/whoami").json()
 assert c.get("/api/whoami", headers={"user-agent": "new", "x-real-ip": "1.2.3.4"}).json() == identity
@@ -95,6 +112,15 @@ for i in range(60):
 conn.commit()
 p = c.get("/api/percentile", params=dict(boss="ape", score=95)).json()
 assert p["status"] == "ok" and 1 <= p["top_percent"] <= 100, p
+# Ranking must ignore obsolete stored scores from the flat rules.
+conn.execute("UPDATE submissions SET score=0 WHERE boss='ape'")
+conn.commit()
+assert c.get("/api/percentile", params=dict(boss="ape", score=95)).json() == p
+assert db.score_of('gyoubu', 5, 0) == 70
+assert db.score_of('genichiro', 5, 0) == 75
+assert db.score_of('ape', 5, 0) == 80
+assert db.score_of('isshin', 5, 0) == 85
+assert db.score_of('isshin', 99, 1) == 0
 print("all API checks passed;", p)
 
 # Each supported boss must survive server validation and keep its own cohort.

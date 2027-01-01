@@ -1,0 +1,1212 @@
+[
+  {
+    "name": "Genichiro Ashina",
+    "area": "Castle",
+    "alias": "겐이치로",
+    "boss": "genichiro",
+    "tip": "Stay close to limit bow shots. After his jumping slash, watch the blade. Step into a thrust with Mikiri or jump a low sweep. In the lightning phase, jump into the strike and attack before landing.",
+    "group": "Bosses",
+    "sheet": 0,
+    "tile": 0
+  },
+  {
+    "name": "Chained Ogre",
+    "area": "Outskirts",
+    "alias": "적귀 red eyes",
+    "boss": "chained_ogre_ashina_outskirts",
+    "tip": "Clear the guards below the stairs. When both arms open, move sideways past the grab and punish with two cuts. Use Flame Vent for a longer opening. Fight away from the cliff.",
+    "group": "Mini-bosses",
+    "sheet": 0,
+    "tile": 1
+  },
+  {
+    "name": "Isshin, the Sword Saint",
+    "area": "Reservoir",
+    "alias": "검성 잇신",
+    "boss": "isshin",
+    "tip": "Deflect the sword exchanges and Mikiri the thrust. When the spear comes out, let the whole combination finish before striking. In the last phase, return lightning before your feet touch the ground.",
+    "group": "Bosses",
+    "sheet": 0,
+    "tile": 2
+  },
+  {
+    "name": "Lady Butterfly",
+    "area": "Hirata",
+    "alias": "환영의 나비",
+    "boss": "butterfly",
+    "tip": "Throw a shuriken during her leap. Run around the hall when illusions dissolve, then use a pillar to block the incoming lights.",
+    "group": "Bosses",
+    "sheet": 0,
+    "tile": 3
+  },
+  {
+    "name": "Blazing Bull",
+    "area": "Outskirts",
+    "alias": "불소",
+    "boss": "blazing_bull",
+    "tip": "Give it room to charge. Deflect as the head lifts and hit the forehead during recovery. Watch your Burn gauge.",
+    "group": "Mini-bosses",
+    "sheet": 0,
+    "tile": 4
+  },
+  {
+    "name": "Guardian Ape",
+    "area": "Valley",
+    "alias": "사자원숭이",
+    "boss": "ape",
+    "tip": "Run from the diving grab. In the sword phase, deflect the tall overhead cut and pull with the Loaded Spear when the neck falls forward.",
+    "group": "Bosses",
+    "sheet": 0,
+    "tile": 5
+  },
+  {
+    "name": "Ashina Soldier · Katana",
+    "area": "Outskirts",
+    "alias": "병사",
+    "boss": "",
+    "tip": "Deflect the first cut and counter before the guard resets.",
+    "group": "Enemies",
+    "sheet": 0,
+    "tile": 6
+  },
+  {
+    "name": "Hound",
+    "area": "Outskirts",
+    "alias": "개 늑대",
+    "boss": "",
+    "tip": "Throw a shuriken before the pack surrounds you.",
+    "group": "Enemies",
+    "sheet": 0,
+    "tile": 7
+  },
+  {
+    "name": "Gamefowl",
+    "area": "Outskirts",
+    "alias": "닭",
+    "boss": "",
+    "tip": "Interrupt the flying kick with a shuriken.",
+    "group": "Enemies",
+    "sheet": 0,
+    "tile": 8
+  },
+  {
+    "name": "Gyoubu Oniwa",
+    "area": "Outskirts",
+    "alias": "교부",
+    "boss": "gyoubu",
+    "tip": "Grapple when he turns the horse. Hit twice and deflect the returning spear.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 0
+  },
+  {
+    "name": "Folding Screen Monkeys",
+    "area": "Temple",
+    "alias": "보는 원숭이",
+    "boss": "monkeys",
+    "tip": "Check behind you for footprints. Use the bell to mask your approach to the green monkey.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 1
+  },
+  {
+    "name": "Headless Ape",
+    "area": "Depths",
+    "alias": "목 없는 사자원숭이",
+    "boss": "headless_ape",
+    "tip": "Use firecrackers on the brown ape while the white ape recovers from its scream.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 2
+  },
+  {
+    "name": "Corrupted Monk",
+    "area": "Depths",
+    "alias": "파계승",
+    "boss": "corrupted_monk",
+    "tip": "Let the spinning sequence finish. Take one vitality hit at a time to slow posture recovery.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 3
+  },
+  {
+    "name": "True Corrupted Monk",
+    "area": "Palace",
+    "alias": "궁의 파계승",
+    "boss": "true_monk",
+    "tip": "Grapple to the high branch when the mist appears. Look down for a deathblow opportunity.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 4
+  },
+  {
+    "name": "Great Shinobi – Owl",
+    "area": "Castle",
+    "alias": "올빼미",
+    "boss": "owl",
+    "tip": "Sidestep the flip after two shuriken. Punish with a normal cut and avoid thrusts.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 5
+  },
+  {
+    "name": "Owl (Father)",
+    "area": "Hirata",
+    "alias": "의부",
+    "boss": "owl_father",
+    "tip": "Jump over the flaming owl and prepare to Mikiri the follow-up thrust.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 6
+  },
+  {
+    "name": "Divine Dragon",
+    "area": "Palace",
+    "alias": "앵룡",
+    "boss": "divine_dragon",
+    "tip": "Grapple to an electrified tree and attack in the air while locked on.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 7
+  },
+  {
+    "name": "Demon of Hatred",
+    "area": "Outskirts",
+    "alias": "원망의 오니",
+    "boss": "demon_of_hatred",
+    "tip": "Stay near his legs. Jump his perilous charge and grapple back after the fiery leap.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 8
+  },
+  {
+    "name": "Emma, the Gentle Blade",
+    "area": "Castle",
+    "alias": "에마",
+    "boss": "emma",
+    "tip": "Back away as both hands open. Circle the grab and take a short punish.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 9
+  },
+  {
+    "name": "Isshin Ashina",
+    "area": "Castle",
+    "alias": "아시나 잇신",
+    "boss": "isshin_ashina",
+    "tip": "Avoid the burning patches before One Mind. Watch for the sidestep counter to your first slash.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 10
+  },
+  {
+    "name": "Genichiro, Way of Tomoe",
+    "area": "Reservoir",
+    "alias": "토모에류 겐이치로",
+    "boss": "genichiro_way_of_tomoe",
+    "tip": "Circle behind the charged black blade and stay ready for a second sweep.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 11
+  },
+  {
+    "name": "Inner Genichiro",
+    "area": "Gauntlet",
+    "alias": "마음속 겐이치로",
+    "boss": "inner_genichiro",
+    "tip": "Deflect two fast Sakura Dance cuts, then wait for the delayed third.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 12
+  },
+  {
+    "name": "Inner Father",
+    "area": "Gauntlet",
+    "alias": "마음속 의부",
+    "boss": "inner_father",
+    "tip": "Stop swinging when feathers scatter. Turn and deflect the reappearing blade.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 13
+  },
+  {
+    "name": "Inner Isshin",
+    "area": "Gauntlet",
+    "alias": "마음속 잇신",
+    "boss": "inner_isshin",
+    "tip": "Sprint clear of the opening black blade circle and return as it fades.",
+    "group": "Bosses",
+    "sheet": 1,
+    "tile": 14
+  },
+  {
+    "name": "Great Serpent",
+    "area": "Valley",
+    "alias": "백사",
+    "boss": "",
+    "tip": "Use the grass and cover to break sight. Wait for the eye to approach the palanquin.",
+    "group": "Special",
+    "sheet": 1,
+    "tile": 15
+  },
+  {
+    "name": "Leader Shigenori Yamauchi",
+    "area": "Reservoir",
+    "alias": "야마우치",
+    "boss": "leader_shigenori_yamauchi",
+    "tip": "Deflect his opening cut and attack until he deflects back.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 0
+  },
+  {
+    "name": "General Naomori Kawarada",
+    "area": "Outskirts",
+    "alias": "카와라다",
+    "boss": "general_naomori_kawarada",
+    "tip": "Sneak along the left ridge for an opening deathblow.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 1
+  },
+  {
+    "name": "General Tenzen Yamauchi",
+    "area": "Outskirts",
+    "alias": "텐젠",
+    "boss": "general_tenzen_yamauchi",
+    "tip": "Remove the lookout and riflemen before challenging the general.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 2
+  },
+  {
+    "name": "General Kuranosuke Matsumoto",
+    "area": "Castle",
+    "alias": "마츠모토",
+    "boss": "general_kuranosuke_matsumoto",
+    "tip": "Clear the rifle line from the roofs before fighting on the stairway.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 3
+  },
+  {
+    "name": "Lone Shadow Longswordsman",
+    "area": "Reservoir",
+    "alias": "고영 도당",
+    "boss": "lone_shadow_longswordsman",
+    "tip": "Drop through the second opening in the well for a plunging deathblow.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 4
+  },
+  {
+    "name": "Snake Eyes Shirahagi",
+    "area": "Depths",
+    "alias": "시라하기",
+    "boss": "snake_eyes_shirahagi",
+    "tip": "Kill the nearby gunners first and use the rocks to break sight.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 5
+  },
+  {
+    "name": "Mist Noble",
+    "area": "Depths",
+    "alias": "안개 속 귀인",
+    "boss": "mist_noble",
+    "tip": "Enter through the broken roof and plunge onto the flute player.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 6
+  },
+  {
+    "name": "Shichimen Warrior · Dungeon",
+    "area": "Dungeon",
+    "alias": "칠면무사",
+    "boss": "shichimen_warrior_dungeon",
+    "tip": "Use Divine Confetti and sprint sideways when the beam starts.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 7
+  },
+  {
+    "name": "Armored Warrior",
+    "area": "Temple",
+    "alias": "갑옷무사",
+    "boss": "armored_warrior",
+    "tip": "Break posture with his back against the edge of the bridge.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 8
+  },
+  {
+    "name": "Ashina Elite · Jinsuke Saze",
+    "area": "Castle",
+    "alias": "진스케",
+    "boss": "ashina_elite_jinsuke_saze",
+    "tip": "Double tap deflect at the glint on his scabbard.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 9
+  },
+  {
+    "name": "Snake Eyes Shirafuji",
+    "area": "Valley",
+    "alias": "시라후지",
+    "boss": "snake_eyes_shirafuji",
+    "tip": "Step away from the hooked gun grab and close after a missed shot.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 10
+  },
+  {
+    "name": "Long-arm Centipede Giraffe",
+    "area": "Valley",
+    "alias": "기린",
+    "boss": "long_arm_centipede_giraffe",
+    "tip": "Deflect in groups of four, five and one. Jump the perilous sweep.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 11
+  },
+  {
+    "name": "Seven Spears · Shikibu Toshikatsu Yamauchi",
+    "area": "Reservoir",
+    "alias": "칠본창",
+    "boss": "seven_spears_shikibu_toshikatsu_yamauchi",
+    "tip": "After Mikiri, be ready to deflect the heavy follow-up.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 12
+  },
+  {
+    "name": "Okami Leader Shizu",
+    "area": "Palace",
+    "alias": "시즈",
+    "boss": "okami_leader_shizu",
+    "tip": "Reach the great tree by land before swimming across the lake.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 13
+  },
+  {
+    "name": "Headless · Yashariku",
+    "area": "Palace",
+    "alias": "쿠비나시",
+    "boss": "headless_yashariku",
+    "tip": "Dash past the phantom underwater and strike the solid body from behind.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 14
+  },
+  {
+    "name": "Sakura Bull of the Palace",
+    "area": "Palace",
+    "alias": "궁의 벚꽃소",
+    "boss": "sakura_bull_of_the_palace",
+    "tip": "Keep the wall to one side so you can follow its turn without getting pinned.",
+    "group": "Mini-bosses",
+    "sheet": 2,
+    "tile": 15
+  },
+  {
+    "name": "Headless · Ako",
+    "area": "Outskirts",
+    "alias": "쿠비나시",
+    "boss": "headless_ako",
+    "tip": "Use Divine Confetti before entering the mist. Turn around as soon as the body disappears.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 0
+  },
+  {
+    "name": "Headless · Ungo",
+    "area": "Castle",
+    "alias": "쿠비나시",
+    "boss": "headless_ungo",
+    "tip": "Dive into the moat and dash around the projectiles. Strike once before swimming away.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 1
+  },
+  {
+    "name": "Lone Shadow Masanaga · Shrine",
+    "area": "Castle",
+    "alias": "마사나가",
+    "boss": "lone_shadow_masanaga_shrine",
+    "tip": "Clear the wolves near the shrine and keep the fight outside the doorway.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 2
+  },
+  {
+    "name": "Headless · Gokan",
+    "area": "Valley",
+    "alias": "쿠비나시",
+    "boss": "headless_gokan",
+    "tip": "Prepare a Pacifying Agent before the cave. Leave the mist to recover from Terror.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 3
+  },
+  {
+    "name": "Shigekichi of the Red Guard",
+    "area": "Outskirts",
+    "alias": "시게키치",
+    "boss": "shigekichi_of_the_red_guard",
+    "tip": "Pull away his armor with the Loaded Spear and avoid the fire breath.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 4
+  },
+  {
+    "name": "Shinobi Hunter Enshin of Misen",
+    "area": "Hirata",
+    "alias": "미센인",
+    "boss": "shinobi_hunter_enshin_of_misen",
+    "tip": "Pick off the archers from the flowers. Mikiri as the spear point starts forward.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 5
+  },
+  {
+    "name": "Juzou the Drunkard · First memory",
+    "area": "Hirata",
+    "alias": "주조",
+    "boss": "juzou_the_drunkard_first_memory",
+    "tip": "Clear the courtyard from the left corridor before asking the samurai in the pond for help.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 6
+  },
+  {
+    "name": "Long-arm Centipede Sen’un",
+    "area": "Temple",
+    "alias": "센운",
+    "boss": "long_arm_centipede_sen_un",
+    "tip": "Clear the smaller claw fighters from the rafters before dropping on him.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 7
+  },
+  {
+    "name": "Lone Shadow Masanaga · Second memory",
+    "area": "Hirata",
+    "alias": "마사나가",
+    "boss": "lone_shadow_masanaga_second_memory",
+    "tip": "Interrupt the whistle with a shuriken to prevent another wave of dogs.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 8
+  },
+  {
+    "name": "Juzou the Drunkard · Second memory",
+    "area": "Hirata",
+    "alias": "주조",
+    "boss": "juzou_the_drunkard_second_memory",
+    "tip": "Draw the purple shinobi away first. Circle behind Juzou when he drinks.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 9
+  },
+  {
+    "name": "Ashina Elite · Ujinari Mizuo",
+    "area": "Castle",
+    "alias": "우지나리",
+    "boss": "ashina_elite_ujinari_mizuo",
+    "tip": "Use fire to stagger his red eyes, then watch the scabbard for a double draw.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 10
+  },
+  {
+    "name": "Lone Shadow Vilehand",
+    "area": "Castle",
+    "alias": "고영 도당",
+    "boss": "lone_shadow_vilehand",
+    "tip": "Sneak left through the dojo and use Puppeteer on the second ninja.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 11
+  },
+  {
+    "name": "Chained Ogre",
+    "area": "Castle",
+    "alias": "적귀",
+    "boss": "chained_ogre_ashina_castle",
+    "tip": "Keep a pillar between you and the grab. Move out of the narrow doorway before attacking.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 12
+  },
+  {
+    "name": "Seven Spears · Shume Masaji Oniwa",
+    "area": "Reservoir",
+    "alias": "칠본창",
+    "boss": "seven_spears_shume_masaji_oniwa",
+    "tip": "Use a stealth approach to eliminate his samurai companion before the duel.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 13
+  },
+  {
+    "name": "O’Rin of the Water",
+    "area": "Depths",
+    "alias": "수생의 린",
+    "boss": "o_rin_of_the_water",
+    "tip": "Wait for her to become solid. Deflect her flurry and jump the final sweep.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 14
+  },
+  {
+    "name": "Headless · Gachiin",
+    "area": "Depths",
+    "alias": "쿠비나시",
+    "boss": "headless_gachiin",
+    "tip": "Dispel the forest illusions first. Turn to face the teleport and protect against Terror.",
+    "group": "Mini-bosses",
+    "sheet": 3,
+    "tile": 15
+  },
+  {
+    "name": "Tokujiro the Glutton",
+    "area": "Depths",
+    "alias": "도쿠지로",
+    "boss": "tokujiro_the_glutton",
+    "tip": "Pick off monkeys with shuriken from a branch before taking on the glutton.",
+    "group": "Mini-bosses",
+    "sheet": 4,
+    "tile": 0
+  },
+  {
+    "name": "Shichimen Warrior · Burrow",
+    "area": "Depths",
+    "alias": "칠면무사",
+    "boss": "shichimen_warrior_burrow",
+    "tip": "Use the length of the cave to avoid the beam and close after the teleport.",
+    "group": "Mini-bosses",
+    "sheet": 4,
+    "tile": 1
+  },
+  {
+    "name": "Shichimen Warrior · Waterfall",
+    "area": "Palace",
+    "alias": "칠면무사",
+    "boss": "shichimen_warrior_waterfall",
+    "tip": "Clear nearby hounds first. Use the purple umbrella against the beam.",
+    "group": "Mini-bosses",
+    "sheet": 4,
+    "tile": 2
+  },
+  {
+    "name": "Great Colored Carp",
+    "area": "Palace",
+    "alias": "거대 잉어",
+    "boss": "",
+    "tip": "Swim through submerged buildings to break its line of sight. Reach the feeding grounds for the bait quest.",
+    "group": "Special",
+    "sheet": 4,
+    "tile": 3
+  },
+  {
+    "name": "Ashina Soldier · Hassou",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Watch the raised blade and deflect as the shoulder drops.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 4
+  },
+  {
+    "name": "Ashina Rifleman",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Approach between shots using cover.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 5
+  },
+  {
+    "name": "Ashina Spearman",
+    "area": "Reservoir",
+    "alias": "",
+    "boss": "",
+    "tip": "Mikiri a straight thrust. Jump a sideways sweep.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 6
+  },
+  {
+    "name": "Assassin",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Back away from the spinning hat and punish the landing.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 7
+  },
+  {
+    "name": "Assassin · Throwing knives",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Guard the knives while closing the gap.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 8
+  },
+  {
+    "name": "Assassin · Poison knives",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Sidestep the volley and leave the poison cloud.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 9
+  },
+  {
+    "name": "Assassin · Wooden hat",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Split the hat with the Loaded Axe.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 10
+  },
+  {
+    "name": "Ministry Assassin",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Pull one away from the group before engaging.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 11
+  },
+  {
+    "name": "Shinobi Hound",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Interrupt the handler before more hounds arrive.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 12
+  },
+  {
+    "name": "Palace Hound",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Use shuriken from cover before the lightning attack.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 13
+  },
+  {
+    "name": "Sentry",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Take out the lookout before he alerts the courtyard.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 14
+  },
+  {
+    "name": "Infested Seeker",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Watch the body after it falls. A normal finish may not last.",
+    "group": "Enemies",
+    "sheet": 4,
+    "tile": 15
+  },
+  {
+    "name": "Cricket",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Clear the floor with quick slashes before facing larger enemies.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 0
+  },
+  {
+    "name": "Bandit · Poison bow",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Break sight behind bamboo and rush the archer.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 1
+  },
+  {
+    "name": "Bandit · Fire bow",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Keep moving across the line of fire.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 2
+  },
+  {
+    "name": "Bandit · Shield",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Break the wooden shield with the Loaded Axe.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 3
+  },
+  {
+    "name": "Bandit · Torch",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Circle away from the torch hand to avoid Burn.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 4
+  },
+  {
+    "name": "Bandit · Axe",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Wait out the heavy overhead swing before countering.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 5
+  },
+  {
+    "name": "Bandit · Katana",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Draw him beyond the range of nearby archers.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 6
+  },
+  {
+    "name": "Man-eating Carp",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Dash past its bite and turn for a thrust.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 7
+  },
+  {
+    "name": "Treasure Carp",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Approach underwater and dash in before it flees.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 8
+  },
+  {
+    "name": "Treasure Carp · Red eyes",
+    "area": "Dungeon",
+    "alias": "",
+    "boss": "",
+    "tip": "Look in the deep pool and attack from the side.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 9
+  },
+  {
+    "name": "Nightjar · Explosive",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Sprint sideways when the dive begins.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 10
+  },
+  {
+    "name": "Nightjar · Melee",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Stay on a broad roof and deflect the sickle.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 11
+  },
+  {
+    "name": "Nightjar · Red eyes",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Use fire to open a short attack window.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 12
+  },
+  {
+    "name": "Nightjar · Shuriken",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Keep your guard up when crossing the ridge.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 13
+  },
+  {
+    "name": "Black-Feathered Nightjar",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Interrupt an airborne approach with shuriken.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 14
+  },
+  {
+    "name": "Test Subject",
+    "area": "Dungeon",
+    "alias": "",
+    "boss": "",
+    "tip": "Watch for a second rise after the initial takedown.",
+    "group": "Enemies",
+    "sheet": 5,
+    "tile": 15
+  },
+  {
+    "name": "Old Maid",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Stop the alarm before nearby swordsmen converge.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 0
+  },
+  {
+    "name": "Gecko",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Check cave ceilings and use a shuriken from outside poison range.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 1
+  },
+  {
+    "name": "Okami Warrior · Sword",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Deflect the aerial slash as the warrior descends.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 2
+  },
+  {
+    "name": "Palace Noble",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Use walls to interrupt the enfeebling gaze and approach unseen.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 3
+  },
+  {
+    "name": "Centipede",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Clear the small claw fighters before engaging the largest one.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 4
+  },
+  {
+    "name": "Seeker",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Expect unarmed strikes to continue after the first deflect.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 5
+  },
+  {
+    "name": "Sunken Valley Clan · Rifle",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Grapple between shots and avoid standing still on ledges.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 6
+  },
+  {
+    "name": "Valley Monkey",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Use a narrow path to prevent the troop surrounding you.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 7
+  },
+  {
+    "name": "Rock Diver",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Look up before crossing exposed ground and move off the dive line.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 8
+  },
+  {
+    "name": "Mibu Villager",
+    "area": "Depths",
+    "alias": "",
+    "boss": "",
+    "tip": "Avoid lingering in crowds. Watch for hands at ground level.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 9
+  },
+  {
+    "name": "Infested Seeker · Parasite",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Stay outside the reach of the emerging centipede. Finish with the Mortal Blade.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 10
+  },
+  {
+    "name": "Ashina Fencer",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Fight in the corridor to limit how many swords can reach you.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 11
+  },
+  {
+    "name": "Taro Troop · Mallet",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Move past the delayed slam and strike from the back.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 12
+  },
+  {
+    "name": "Sunken Valley Clan · Scattergun",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Use hard cover while the spread fires and rush the reload.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 13
+  },
+  {
+    "name": "Sunken Valley Clan · Cannon",
+    "area": "Depths",
+    "alias": "",
+    "boss": "",
+    "tip": "Move away from the impact zone even if the shot misses.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 14
+  },
+  {
+    "name": "Elder Monkey",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Deflect the paired blades and avoid trading into the spinning combo.",
+    "group": "Enemies",
+    "sheet": 6,
+    "tile": 15
+  },
+  {
+    "name": "Spear Adept",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Catch airborne spins with an anti-air deathblow when available.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 0
+  },
+  {
+    "name": "Lone Shadow · White hood",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Give the poison hand room, then counter the final kick.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 1
+  },
+  {
+    "name": "Okami Warrior · Lightning",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Jump before impact and attack while still airborne.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 2
+  },
+  {
+    "name": "Red Guard · Dual swords",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Deflect both swords before starting your counter.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 3
+  },
+  {
+    "name": "Samurai General",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Interrupt posture recovery with a shuriken.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 4
+  },
+  {
+    "name": "Ogre · Unbound",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Use fire to create distance before a grab.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 5
+  },
+  {
+    "name": "Shinobi Hunter",
+    "area": "Hirata",
+    "alias": "",
+    "boss": "",
+    "tip": "Read the spear tip before committing to Mikiri.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 6
+  },
+  {
+    "name": "Lone Shadow",
+    "area": "Castle",
+    "alias": "",
+    "boss": "",
+    "tip": "Mikiri the straight kick at the end of the combination.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 7
+  },
+  {
+    "name": "Okami Warrior · Bow",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Move under the volley and keep pressure on the archer.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 8
+  },
+  {
+    "name": "Okami Warrior · Kemari",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Change direction as the ball leaves the foot.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 9
+  },
+  {
+    "name": "Taro Troop · Shield",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Move around the shield and attack the exposed side.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 10
+  },
+  {
+    "name": "Taro Troop · Bell",
+    "area": "Dungeon",
+    "alias": "",
+    "boss": "",
+    "tip": "Wait until the bell passes and avoid the returning swing.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 11
+  },
+  {
+    "name": "Red Guard · Fire",
+    "area": "Outskirts",
+    "alias": "",
+    "boss": "",
+    "tip": "Circle out of the fire stream and strike during recovery.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 12
+  },
+  {
+    "name": "Monkey · Gunner",
+    "area": "Valley",
+    "alias": "",
+    "boss": "",
+    "tip": "Close while the gun is lowered between shots.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 13
+  },
+  {
+    "name": "Nightjar · Apparition",
+    "area": "Temple",
+    "alias": "",
+    "boss": "",
+    "tip": "Use terrain to separate spectral attackers before engaging.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 14
+  },
+  {
+    "name": "Old Dragon of the Tree",
+    "area": "Palace",
+    "alias": "",
+    "boss": "",
+    "tip": "Use the raised roots for plunging attacks on the white dragons.",
+    "group": "Enemies",
+    "sheet": 7,
+    "tile": 15
+  }
+]

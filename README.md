@@ -4,9 +4,18 @@ A full-stack web app for recording, assessing, and sharing Sekiro boss victories
 
 **[Open the app](https://skillcheck.here/)**
 
+## V4.0 analytics
+
+[Configure owner access and metrics](ANALYTICS.md). The optional first-party dashboard shows active browsers, daily trends, scores, saves, sharing and popular opponents. No third-party analytics service is required.
+
+## V3.2 accounts
+
+Optional Discord sign-in syncs private progress between devices. See [Discord setup](DISCORD.md). Guest mode works without OAuth credentials.
+
 ## Features
 
-- **14 bosses:** searchable selection, including separate entries for both Isshin encounters and both Monk encounters.
+- **Field guide** with 121 illustrated entries, combat notes and a five-star difficulty scale for 14 ranked and 42 practice encounters.
+- **My progress** with dated clears, best scores, comparisons for matching conditions and JSON backup/restore. Tier maker and random challenges run in the browser.
 - **Clear conditions:** healing uses, resurrections, Charmless, Demon Bell, Prosthetic tools, and Combat Arts.
 - **Transparent grading:** a provisional resource-use score with an explanation of every deduction.
 - **Condition-specific rankings:** separate cohorts for each boss × Charmless × Demon Bell combination; percentiles appear after 20 eligible submissions.
@@ -41,7 +50,7 @@ flowchart LR
 
 FastAPI serves the React build and API from the same Railway service. In local development, Vite runs separately and proxies API requests to FastAPI.
 
-Scores are calculated in the browser. Revealing a result fetches the matching cohort's ranking without saving anything. Records are written to PostgreSQL only when the user clicks **Contribute this clear**, and the API recalculates the score before saving.
+Scores are calculated in the browser. Reveal requests a comparison for ranked fights only. The tab remembers draft inputs. Save to My progress writes to guest browser storage or the signed-in account. Public ranking submissions are created only when the user clicks **Contribute this clear**, and the API recalculates the score before saving.
 
 Separate jobs handle expired records, anomaly review, and database backups. The anomaly detector reports candidates without changing rankings. The backup job uploads PostgreSQL snapshots and checksum manifests to S3; it must be configured separately from the web service.
 
@@ -93,10 +102,14 @@ uvicorn app:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 
 With the Python environment active, open **http://localhost:8000**. Stop any existing server using port 8000 first. This mode does not need Vite; rebuild after frontend changes. FastAPI serves `web/dist/`, not the TypeScript source files.
 
+## V3.1 storage
+
+New submissions store scoring_version 2. Pre-upgrade rows keep their scores and a null version. The database role needs permission to alter submissions on upgrade. Export browser progress separately from the PostgreSQL backup. Restore replaces all local progress after confirmation. Earlier V3 personal bests have unknown dates.
+
 ## Scoring and rankings
 
 ```text
-score = max(0, 100 - healing_uses × 5 - resurrections × 15)
+score = max(0, 100 - healing_uses × heal_cost - resurrections × revive_cost)
 ```
 
 | Grade | Score |
@@ -108,7 +121,7 @@ score = max(0, 100 - healing_uses × 5 - resurrections × 15)
 
 Charmless and Demon Bell do not add points. They define separate ranking cohorts. Prosthetic tools and Combat Arts are displayed on the card without a score penalty.
 
-Scores describe resource use under the site's provisional rules, not overall player skill. They do not normalize boss difficulty, other character stats, or item effects. Zero healing does not imply a no-hit run.
+Scores describe resource use under the site's provisional rules, not overall player skill. Difficulty is editorial. See web/rules.json for the shared five-tier costs and ranked roster. Character stats and item effects are not normalized. The 42 practice encounters are unranked. Rankings recompute all historical counts under v2 without overwriting stored scores. Shared v1 cards retain their original formula. Zero healing does not imply a no-hit run.
 
 **Reveal** calculates locally and retrieves a read-only ranking. It never inserts a record, and calculation/lookup has no application submission quota. **Contribute this clear** explicitly saves the displayed record. Exact repeats from the same visitor within 24 hours return success without creating another row.
 
@@ -128,6 +141,7 @@ Build the frontend before running the API tests:
 
 ```sh
 # Repository root; Python virtual environment active
+npm --prefix web test
 npm --prefix web run build
 
 cd backend
@@ -200,7 +214,12 @@ backend/
   test_postgres.py        PostgreSQL persistence and concurrency tests
 web/
   src/
-    PageChrome.tsx        Header, hero, footer
+    main.tsx              Navigation and calculator lifecycle
+    FieldGuide.tsx        Illustrated opponents and combat notes
+    Pages.tsx             Overview, progress, tier maker and random tasks
+    profile.ts            Local saves and validated backups
+    History.tsx           Condition-specific comparisons and restore UI
+    draft.ts              In-tab form persistence
     ScoreApp.tsx          Draft/record state and submission lifecycle
     BossSelector.tsx      Searchable boss selection
     CountInput.tsx        Bounded count controls
@@ -226,7 +245,7 @@ Dockerfile.backup         Standalone backup job image
 - Boss-rematch records only; no story-mode normalization or game-account integration.
 - Shared links encode editable input values, not verified or immutable database records.
 - Social previews use a shared static image; per-record Open Graph images are not implemented.
-- No live advertising or analytics trackers are included.
+- Analytics require opt-in. Browser counts are estimates. There is no live advertising.
 - Privacy notice and retention settings must match the actual hosting and backup setup.
 
 Unofficial fan project. Not affiliated with FromSoftware or Activision.

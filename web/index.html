@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Hesitation is defeat. Record your Sekiro victory and share your story."
+      content="Explore Sekiro bosses, mini-bosses and enemies. Find combat tips, grade a rematch and share your clear."
     />
     <meta name="theme-color" content="#101e24" />
     <link rel="icon" type="image/svg+xml" href="moon-katana-mark.svg" />
@@ -13,10 +13,10 @@
     <link rel="canonical" href="https://skillcheck.here/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="skillcheck.here" />
-    <meta property="og:title" content="skillcheck.here — Proof of Victory" />
+    <meta property="og:title" content="skillcheck.here — Sekiro Field Guide &amp; Skill Check" />
     <meta
       property="og:description"
-      content="Hesitation is defeat. Record your Sekiro victory and share your story."
+      content="Explore Sekiro bosses, mini-bosses and enemies. Find combat tips, grade a rematch and share your clear."
     />
     <meta property="og:url" content="https://skillcheck.here/" />
     <meta property="og:image" content="https://skillcheck.here/og-image.png" />
@@ -27,33 +27,32 @@
       content="A katana and full moon over the words You fell. You rose. You prevailed."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="skillcheck.here — Proof of Victory" />
+    <meta name="twitter:title" content="skillcheck.here — Sekiro Field Guide &amp; Skill Check" />
     <meta
       name="twitter:description"
-      content="Hesitation is defeat. Record your Sekiro victory and share your story."
+      content="Explore Sekiro bosses, mini-bosses and enemies. Find combat tips, grade a rematch and share your clear."
     />
     <meta name="twitter:image" content="https://skillcheck.here/og-image.png" />
-    <title>skillcheck.here — Proof of Victory</title>
+    <title>skillcheck.here — Sekiro Field Guide &amp; Skill Check</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="header-root"></div>
-    <main>
-      <div id="hero-root"></div>
-      <div id="score-root"></div>
-      <section id="rules" class="rules">
+    <div id="app"></div>
+    <template><section id="rules" class="rules">
         <div>
           <p class="eyebrow">TRANSPARENT BY DESIGN</p>
           <h2>A grade means nothing<br />without a clear reason.</h2>
         </div>
         <div>
           <p>
-            Your score is <strong>100 − healing uses × 5 − resurrections × 15</strong>,
+            Start at 100. Difficulty determines the points deducted per heal / resurrection.<br />
+            ★ 8 / 20 · ★★ 6 / 18 · ★★★ 5 / 15 · ★★★★ 4 / 12 · ★★★★★ 3 / 10.<br />
+            Scores are calculated
             with a floor of 0. S: 95+, A: 80–94, B: 60–79, C: below 60.
           </p>
           <p>
             These are <strong>provisional rules</strong> for this prototype, not a
-            validated measure of skill or a global ranking. Boss difficulty, Charmless,
+            validated measure of skill or a global ranking. Stars are editorial estimates. Charmless
             and Demon Bell do not add to this score.
           </p>
           <p>
@@ -73,8 +72,7 @@
           </p>
         </div>
       </section>
-    </main>
-    <div id="footer-root"></div>
+    </template>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
