@@ -2,7 +2,7 @@
 
 ## 이번 커밋의 구조
 
-Docker의 Node 22 단계가 `npm ci`와 `npm run build`를 실행합니다. 완성된 `web/dist/`만 Python 실행 이미지에 복사합니다. Python은 `/api/*`와 빌드된 화면을 같은 주소에서 제공합니다. 배포 후 Vite 서버는 필요하지 않습니다.
+Docker의 Node 22 단계가 `npm ci`와 `npm run build`를 실행합니다. 완성된 `web/dist/`와 점수 규칙 `web/rules.json`을 Python 실행 이미지에 복사합니다. Python은 `/api/*`와 빌드된 화면을 같은 주소에서 제공합니다. 배포 후 Vite 서버는 필요하지 않습니다.
 
 ## 먼저 로컬에서 확인
 
@@ -10,6 +10,7 @@ Docker의 Node 22 단계가 `npm ci`와 `npm run build`를 실행합니다. 완�
 
 ```sh
 cd web
+npm test
 npm run build
 cd ../backend
 python test_api.py
@@ -27,18 +28,11 @@ http://localhost:8000 에서 React 화면, Reveal 조회와 Contribute 저장이
 
 개발할 때는 계속 Vite 5173 + API 8000을 사용할 수 있습니다. 8000의 정적 화면은 마지막 `npm run build` 시점의 결과이고, 개발 중 최신 화면은 5173에서 확인합니다. 아직 빌드가 없어도 개발용 API는 실행되지만 8000의 메인 화면은 404가 나올 수 있습니다. 프로덕션에서는 빌드 누락 시 시작을 거부합니다.
 
-## 커밋과 push
+## V3.1 배포 전
 
-프로젝트 최상위에서:
-
-```sh
-git add Dockerfile .dockerignore backend/app.py backend/test_api.py .github/workflows/ci.yml DEPLOYMENT.md
-git --no-pager diff --cached --stat
-git commit -m "Build React assets for FastAPI deployment"
-git push origin main
-```
-
-GitHub 저장소의 Actions에서 `Build and test`를 확인합니다. 타입 검사, React 빌드, SQLite API 검사, PostgreSQL 18 통합 검사, Docker 및 백업 검사를 실행합니다. 운영 Railway 네트워크와 실제 S3 복구는 별도로 확인해야 합니다.
+기존 설치에 덮어쓸 때 web/app.js와 web/src/PageChrome.tsx를 삭제하세요.
+운영 DB를 백업하고 submissions 테이블 변경 권한과 GitHub Actions의 PostgreSQL 검사 결과를 확인하세요.
+처음 연결할 때 scoring_version 열을 추가합니다. 이전 점수는 그대로 유지합니다.
 
 ## Railway에 연결
 

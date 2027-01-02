@@ -55,3 +55,7 @@ npm --prefix web run build
 ```
 
 GitHub Actions provides a disposable PostgreSQL 18 service. Tests cover persistence through a separate connection, simultaneous duplicate submissions, concurrent submissions at the hourly limit, read-only ranking lookup and separate challenge cohorts. No Railway or AWS credentials are needed in CI.
+
+## Scoring version
+
+The server and browser read web/rules.json. New submissions persist scoring_version 2. On first connection the schema initializer adds a nullable integer column. The PostgreSQL user must be able to alter submissions. Old scores retain their original value and an unknown version. Ranking queries apply current costs to stored healing and resurrection counts. Practice clears can sync to private profiles and never enter the rankings. See ../DISCORD.md.

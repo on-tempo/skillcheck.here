@@ -6,11 +6,12 @@ export const EXAMPLE: Run = {
 };
 const flags = ['charmless', 'bell', 'prosthetic', 'art', 'cleared'] as const;
 
-export function initialRecord(): { run: Run; shared: boolean; error: string } {
-  if (!location.hash.includes('v=')) return { run: EXAMPLE, shared: false, error: '' };
+export function initialRecord(): { run: Run; shared: boolean; legacy?: boolean; error: string } {
+  if (!location.hash.startsWith('#v=')) return { run: EXAMPLE, shared: false, error: '' };
   try {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.get('v') !== '1') throw Error();
+    const legacy = params.get('v') === '1';
+    if (!legacy && params.get('v') !== '2') throw Error();
     const boss = params.get('boss') ?? '';
     const run: Run = { ...EXAMPLE, boss: BOSS_ALIASES[boss] ?? boss };
     for (const field of ['heals', 'revives'] as const) {
@@ -23,17 +24,18 @@ export function initialRecord(): { run: Run; shared: boolean; error: string } {
       if (value !== 'true' && value !== 'false') throw Error();
       run[flag] = value === 'true';
     }
-    evaluate(run);
-    return { run, shared: true, error: '' };
+    evaluate(run, legacy);
+    return { run, legacy, shared: true, error: '' };
   } catch {
     return { run: EXAMPLE, shared: false, error: 'Invalid record link. Enter a new run.' };
   }
 }
 
-export function recordLink(run: Run): string {
+export function recordLink(run: Run, legacy = false): string {
   const url = new URL(location.href);
+  url.searchParams.delete("opponent");
   url.hash = new URLSearchParams({
-    v: '1', ...Object.fromEntries(Object.entries(run).map(([key, value]) => [key, String(value)])),
+    v: legacy ? '1' : '2', ...Object.fromEntries(Object.entries(run).map(([key, value]) => [key, String(value)])),
   }).toString();
   return url.href;
 }

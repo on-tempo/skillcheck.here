@@ -13,6 +13,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictBool, StrictInt
 import db
+import accounts
+import usage
 
 mimetypes.add_type("text/javascript", ".mjs")
 IS_PROD = db.is_production()
@@ -32,6 +34,8 @@ if MAX_PER_HOUR < 1 or RETENTION_DAYS < 1:
 COOKIE = "skillissue_visitor"
 COOKIE_AGE = 30 * 86400
 app = FastAPI(title="skillcheck.here", docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(accounts.router)
+app.include_router(usage.router)
 origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 if origins:
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
@@ -60,6 +64,7 @@ async def visitor_cookie(request: Request, call_next):
         value = f"{secrets.token_hex(16)}.{int(time.time())}"
         token = f"{value}.{sign(value)}"
     request.state.device = sign("device:" + token.split(".")[0])[:24]
+    request.state.analytics_key = sign("analytics:" + token.split(".")[0])[:32]
     response = await call_next(request)
     if not valid:
         response.set_cookie(COOKIE, token, max_age=COOKIE_AGE, httponly=True,
@@ -81,10 +86,12 @@ class Run(BaseModel):
 
 def cohort_result(conn, boss, charmless, bell, score):
     # One statement gives count and rank from the same database snapshot.
+    # Regrade raw counts at read time so old scores remain comparable without rewriting them.
+    heal, revive = db.penalties(boss)
     n, better = conn.execute(
-        "SELECT COUNT(*), COALESCE(SUM(CASE WHEN score>? THEN 1 ELSE 0 END), 0) "
+        "SELECT COUNT(*), COALESCE(SUM(CASE WHEN 100 - heals * ? - revives * ? > ? THEN 1 ELSE 0 END), 0) "
         "FROM submissions WHERE boss=? AND charmless=? AND bell=? AND excluded=0 AND ts>=?",
-        (score, boss, int(charmless), int(bell), int(time.time()) - RETENTION_DAYS * 86400),
+        (heal, revive, score, boss, int(charmless), int(bell), int(time.time()) - RETENTION_DAYS * 86400),
     ).fetchone()
     if n < MIN_COHORT:
         return {"status": "collecting", "n": n, "min_n": MIN_COHORT}
@@ -135,8 +142,9 @@ def submit(run: Run, request: Request):
                       revives=run.revives, charmless=run.charmless, bell=run.bell,
                       prosthetic=run.prosthetic, art=run.art)
         conn.commit()
-        score = db.score_of(run.heals, run.revives)
-        return {"score": score, "submission": "duplicate" if duplicate else "saved",
+        score = db.score_of(run.boss, run.heals, run.revives)
+        return {"score": score, "scoring_version": db.SCORING_VERSION,
+                "submission": "duplicate" if duplicate else "saved",
                 "percentile": cohort_result(conn, run.boss, run.charmless, run.bell, score)}
     finally:
         conn.close()

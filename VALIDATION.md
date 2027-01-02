@@ -1,14 +1,11 @@
-# Checks for this integrated delivery
+# V3.1 verification
 
-Passed locally with Python 3.12 and SQLite:
+Run the checks in START.md. CI also exercises PostgreSQL upgrades from an unversioned table, concurrent submissions and persistence in a disposable database.
 
-- API smoke/integration test: static HTML, JavaScript module MIME, health check, server score, strict validation, duplicate exclusion, hourly limit, percentile query.
-- Additional checks: 14 bosses, legacy aliases, privacy page, forwarded-header default.
-- Frontend JavaScript syntax checks.
-- Browser: page loaded with 14 bosses; explicit Reveal called the real API and displayed the 20-record threshold with 1 submitted record.
-- Synthetic anomaly simulation: 20/20 spammer devices, 14/15 repeaters, 1/15 slow farmers flagged; 1/1570 normal devices flagged; 0/100 one-shot fabricated perfect devices flagged. These figures are properties of this synthetic generator, not production accuracy.
-- Source ZIP checked for corrupt members and excluded virtualenvs, database files, bytecode, credentials, and nested duplicate ZIPs.
+## Manual browser checks
 
-Not tested: a live PostgreSQL server, Railway deployment, or Docker image build. Docker CLI was available but its daemon was not running. This delivery does not inherit the supplied README's historical claims about PostgreSQL tests. The existing Sites publication has not been replaced with this Python backend.
-
-The test environment's resolved dependency versions are recorded in requirements-lock.txt; backend/requirements.txt lists direct dependencies. Platform-specific wheels may differ on Linux.
+1. Fill in Skill check, visit Scoring rules and Field guide, then return. Verify counts and flags. Reveal and repeat to check the result.
+2. Save two clears for one boss with matching settings. Check the delta in My progress. Change Demon Bell and verify a separate comparison.
+3. Assign a tier, export JSON, reset and restore. Invalid files must leave progress intact.
+4. Try a practice opponent, reroll a random challenge and open a shared record. Practice stays local.
+5. On a connected build, verify /healthz reports the intended storage and only explicit ranked contributions are written. The offline preview skips API calls.

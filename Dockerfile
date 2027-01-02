@@ -14,6 +14,7 @@ WORKDIR /app
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ backend/
+COPY web/rules.json web/rules.json
 COPY --from=frontend /build/web/dist/ web/dist/
 WORKDIR /app/backend
 # Railway supplies PORT. Keep proxy handling explicit in the application.

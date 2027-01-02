@@ -1,0 +1,307 @@
+{
+  "version": 2,
+  "tiers": [
+    [
+      8,
+      20
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      3,
+      10
+    ]
+  ],
+  "bosses": {
+    "genichiro": {
+      "name": "Genichiro Ashina",
+      "stars": 3,
+      "ranked": true
+    },
+    "chained_ogre_ashina_outskirts": {
+      "name": "Chained Ogre · Ashina Outskirts",
+      "stars": 4,
+      "ranked": false
+    },
+    "isshin": {
+      "name": "Isshin, the Sword Saint",
+      "stars": 5,
+      "ranked": true
+    },
+    "butterfly": {
+      "name": "Lady Butterfly",
+      "stars": 3,
+      "ranked": true
+    },
+    "blazing_bull": {
+      "name": "Blazing Bull",
+      "stars": 3,
+      "ranked": false
+    },
+    "ape": {
+      "name": "Guardian Ape",
+      "stars": 4,
+      "ranked": true
+    },
+    "gyoubu": {
+      "name": "Gyoubu Oniwa",
+      "stars": 2,
+      "ranked": true
+    },
+    "monkeys": {
+      "name": "Folding Screen Monkeys",
+      "stars": 1,
+      "ranked": true
+    },
+    "headless_ape": {
+      "name": "Headless Ape",
+      "stars": 4,
+      "ranked": true
+    },
+    "corrupted_monk": {
+      "name": "Corrupted Monk",
+      "stars": 3,
+      "ranked": true
+    },
+    "true_monk": {
+      "name": "True Corrupted Monk",
+      "stars": 4,
+      "ranked": true
+    },
+    "owl": {
+      "name": "Great Shinobi – Owl",
+      "stars": 4,
+      "ranked": true
+    },
+    "owl_father": {
+      "name": "Owl (Father)",
+      "stars": 5,
+      "ranked": false
+    },
+    "divine_dragon": {
+      "name": "Divine Dragon",
+      "stars": 1,
+      "ranked": true
+    },
+    "demon_of_hatred": {
+      "name": "Demon of Hatred",
+      "stars": 5,
+      "ranked": true
+    },
+    "emma": {
+      "name": "Emma, the Gentle Blade",
+      "stars": 3,
+      "ranked": true
+    },
+    "isshin_ashina": {
+      "name": "Isshin Ashina",
+      "stars": 5,
+      "ranked": true
+    },
+    "genichiro_way_of_tomoe": {
+      "name": "Genichiro, Way of Tomoe",
+      "stars": 3,
+      "ranked": false
+    },
+    "inner_genichiro": {
+      "name": "Inner Genichiro",
+      "stars": 5,
+      "ranked": false
+    },
+    "inner_father": {
+      "name": "Inner Father",
+      "stars": 5,
+      "ranked": false
+    },
+    "inner_isshin": {
+      "name": "Inner Isshin",
+      "stars": 5,
+      "ranked": false
+    },
+    "leader_shigenori_yamauchi": {
+      "name": "Leader Shigenori Yamauchi",
+      "stars": 1,
+      "ranked": false
+    },
+    "general_naomori_kawarada": {
+      "name": "General Naomori Kawarada",
+      "stars": 2,
+      "ranked": false
+    },
+    "general_tenzen_yamauchi": {
+      "name": "General Tenzen Yamauchi",
+      "stars": 2,
+      "ranked": false
+    },
+    "general_kuranosuke_matsumoto": {
+      "name": "General Kuranosuke Matsumoto",
+      "stars": 2,
+      "ranked": false
+    },
+    "lone_shadow_longswordsman": {
+      "name": "Lone Shadow Longswordsman",
+      "stars": 3,
+      "ranked": false
+    },
+    "snake_eyes_shirahagi": {
+      "name": "Snake Eyes Shirahagi",
+      "stars": 4,
+      "ranked": false
+    },
+    "mist_noble": {
+      "name": "Mist Noble",
+      "stars": 1,
+      "ranked": false
+    },
+    "shichimen_warrior_dungeon": {
+      "name": "Shichimen Warrior · Dungeon",
+      "stars": 3,
+      "ranked": false
+    },
+    "armored_warrior": {
+      "name": "Armored Warrior",
+      "stars": 3,
+      "ranked": false
+    },
+    "ashina_elite_jinsuke_saze": {
+      "name": "Ashina Elite · Jinsuke Saze",
+      "stars": 3,
+      "ranked": false
+    },
+    "snake_eyes_shirafuji": {
+      "name": "Snake Eyes Shirafuji",
+      "stars": 4,
+      "ranked": false
+    },
+    "long_arm_centipede_giraffe": {
+      "name": "Long-arm Centipede Giraffe",
+      "stars": 2,
+      "ranked": false
+    },
+    "seven_spears_shikibu_toshikatsu_yamauchi": {
+      "name": "Seven Spears · Shikibu Toshikatsu Yamauchi",
+      "stars": 4,
+      "ranked": false
+    },
+    "okami_leader_shizu": {
+      "name": "Okami Leader Shizu",
+      "stars": 1,
+      "ranked": false
+    },
+    "headless_yashariku": {
+      "name": "Headless · Yashariku",
+      "stars": 4,
+      "ranked": false
+    },
+    "sakura_bull_of_the_palace": {
+      "name": "Sakura Bull of the Palace",
+      "stars": 3,
+      "ranked": false
+    },
+    "headless_ako": {
+      "name": "Headless · Ako",
+      "stars": 4,
+      "ranked": false
+    },
+    "headless_ungo": {
+      "name": "Headless · Ungo",
+      "stars": 3,
+      "ranked": false
+    },
+    "lone_shadow_masanaga_shrine": {
+      "name": "Lone Shadow Masanaga · Shrine",
+      "stars": 3,
+      "ranked": false
+    },
+    "headless_gokan": {
+      "name": "Headless · Gokan",
+      "stars": 4,
+      "ranked": false
+    },
+    "shigekichi_of_the_red_guard": {
+      "name": "Shigekichi of the Red Guard",
+      "stars": 3,
+      "ranked": false
+    },
+    "shinobi_hunter_enshin_of_misen": {
+      "name": "Shinobi Hunter Enshin of Misen",
+      "stars": 2,
+      "ranked": false
+    },
+    "juzou_the_drunkard_first_memory": {
+      "name": "Juzou the Drunkard · First memory",
+      "stars": 3,
+      "ranked": false
+    },
+    "long_arm_centipede_sen_un": {
+      "name": "Long-arm Centipede Sen’un",
+      "stars": 2,
+      "ranked": false
+    },
+    "lone_shadow_masanaga_second_memory": {
+      "name": "Lone Shadow Masanaga · Second memory",
+      "stars": 4,
+      "ranked": false
+    },
+    "juzou_the_drunkard_second_memory": {
+      "name": "Juzou the Drunkard · Second memory",
+      "stars": 4,
+      "ranked": false
+    },
+    "ashina_elite_ujinari_mizuo": {
+      "name": "Ashina Elite · Ujinari Mizuo",
+      "stars": 3,
+      "ranked": false
+    },
+    "lone_shadow_vilehand": {
+      "name": "Lone Shadow Vilehand",
+      "stars": 4,
+      "ranked": false
+    },
+    "chained_ogre_ashina_castle": {
+      "name": "Chained Ogre · Ashina Castle",
+      "stars": 4,
+      "ranked": false
+    },
+    "seven_spears_shume_masaji_oniwa": {
+      "name": "Seven Spears · Shume Masaji Oniwa",
+      "stars": 4,
+      "ranked": false
+    },
+    "o_rin_of_the_water": {
+      "name": "O’Rin of the Water",
+      "stars": 4,
+      "ranked": false
+    },
+    "headless_gachiin": {
+      "name": "Headless · Gachiin",
+      "stars": 4,
+      "ranked": false
+    },
+    "tokujiro_the_glutton": {
+      "name": "Tokujiro the Glutton",
+      "stars": 3,
+      "ranked": false
+    },
+    "shichimen_warrior_burrow": {
+      "name": "Shichimen Warrior · Burrow",
+      "stars": 3,
+      "ranked": false
+    },
+    "shichimen_warrior_waterfall": {
+      "name": "Shichimen Warrior · Waterfall",
+      "stars": 4,
+      "ranked": false
+    }
+  }
+}

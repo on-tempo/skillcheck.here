@@ -43,6 +43,11 @@ def build_features(conn) -> pd.DataFrame:
         ("ml:%",),
     ).fetchall()
     df = pd.DataFrame(rows_, columns=cols)
+    # Derive score features consistently across the v1/v2 transition.
+    if not df.empty:
+        df["score"] = [db.score_of(db.BOSS_ALIASES.get(b, b), h, r)
+                       if db.BOSS_ALIASES.get(b, b) in db.BOSSES else stored
+                       for b, h, r, stored in zip(df.boss, df.heals, df.revives, df.score)]
     rows = []
     for dev, g in df.groupby("device"):
         g = g.sort_values("ts")

@@ -1,0 +1,43 @@
+.guide {padding:42px 48px 28px; border-bottom:1px solid var(--line)}
+.guideHead,.filters,.types,.guideEnd {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.guideHead,.guideEnd {justify-content:space-between}
+.guide h1 {font:normal clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+.guide small {color:#ebad82;letter-spacing:.13em;font-size:10px;text-transform:uppercase}
+.guide a,.guideEnd button {border:0;background:none;color:#dfebdf;border-bottom:1px solid #90aaa6;padding:8px 0}
+.guide input,.guide select {border:1px solid #456066;border-radius:5px;padding:13px 16px;background:#12252b;color:var(--ink);width:auto}
+.filters {margin:20px 0 14px}
+.filters input {flex:1;min-width:min(250px,100%)}
+.types {gap:6px;margin-bottom:22px}
+.types button {border:1px solid var(--line);background:transparent;border-radius:4px;color:var(--ink);padding:9px 12px}
+.types button span {opacity:.75;margin-left:5px}
+.types [aria-pressed=true] {background:#d9e5d9;color:#13252a}
+.plates {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.plates button {display:flex;flex-direction:column;text-align:left;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;padding:0}
+.plates button:hover {border-color:#ebad82}
+.plate {display:block;width:100%;aspect-ratio:16/9;overflow:hidden}
+.plate>span {display:block;height:100%;transform:scale(1.035);transition:transform .25s}
+.plates button:hover .plate>span {transform:scale(1.08)}
+.caption {padding:14px;display:grid;gap:6px}
+.caption strong {font:normal 20px/1.2 Georgia,serif}
+.guideEnd {margin:20px 0;color:#b0c3c3;font-size:13px}
+.guide dialog {color:var(--ink);background:var(--panel);width:min(94vw,560px);padding:0;max-height:90dvh;border:1px solid #567078;border-radius:8px}
+.guide dialog::backdrop {background:#030e13da}
+.dismiss {position:absolute;right:12px;top:12px;border:1px solid #899999;border-radius:50%;background:#101e24;color:white;font-size:23px;width:40px;height:40px}
+.notes {padding:24px 26px 32px}
+.notes h2 {font:normal 32px Georgia,serif;margin:8px 0}
+.notes p {font-size:16px;line-height:1.65;color:#c8dbd9}
+.practice {border-top:1px solid var(--line);padding-top:16px}
+.practice input {width:68px;padding:7px;margin:5px}
+.practice output {display:block;margin-top:12px;color:#ebad82}
+@media(max-width:1000px){.plates{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+.guide{padding:24px 16px}.plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.caption{padding:10px}.caption strong{font-size:17px}.caption small{font-size:9px}
+.filters select{flex:1}.types button{padding:8px;font-size:12px}
+header nav>a:first-child,header nav>a:nth-child(2){display:inline}
+header nav{gap:10px}header{flex-wrap:wrap;gap:12px}
+}
+
+.stars {color:#efba7b;font:16px/1.4 system-ui;letter-spacing:2px;white-space:nowrap}
+.stars span {color:#96acae}
+.tierInfo {display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#c7d8d4;margin:12px 0 22px}

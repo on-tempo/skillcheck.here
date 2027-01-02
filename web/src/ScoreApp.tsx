@@ -1,5 +1,8 @@
+import { track } from './metrics';
+import { useAccount, save as savePersonalBest, tasks, memoryOnly, useProfile } from './profile';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { evaluate, type Run } from '../scoring.mjs';
+import { Stars } from './Stars';
+import { BOSSES, difficulty, evaluate, type Run } from '../scoring.mjs';
 import { initialRecord, recordLink } from './run';
 import { downloadCard } from './downloadCard';
 import { ResultCard } from './ResultCard';
@@ -7,7 +10,7 @@ import { BossSelector } from './BossSelector';
 import { CountInput } from './CountInput';
 import './inputs.css';
 
-type Draft = Omit<Run, 'heals' | 'revives'> & { heals: string; revives: string };
+import { remember, restoreDraft, type Draft } from './draft';
 const draftOf = (run: Run): Draft => ({ ...run, heals: String(run.heals), revives: String(run.revives) });
 
 function rankingText(data: unknown): string {
@@ -23,14 +26,36 @@ function rankingText(data: unknown): string {
   throw Error('Invalid ranking response.');
 }
 
-export function ScoreApp() {
+export function ScoreApp({route=location.hash}:{route?:string}={}) {
   const [initial] = useState(initialRecord);
-  const [draft, setDraft] = useState<Draft>(() => ({
+  const params = new URLSearchParams(route.split('?')[1]);
+  const opponent = params.get('boss') ?? new URLSearchParams(location.search).get('opponent') ?? '';
+  const task = params.has('task') ? tasks[Number(params.get('task'))] : undefined;
+  const {best,history}=useProfile();
+  const session=useAccount();
+  const [saved,setSaved]=useState('');
+  const savedRun=useRef<Run|null>(null);
+  useEffect(()=>{
+    if(savedRun.current && !history.some(entry=>entry.run===savedRun.current)){
+      savedRun.current=null;
+      setSaved('');
+    }
+  },[history]);
+  useEffect(() => {
+    if (initial.shared) {
+      document.getElementById(initial.shared ? 'result-boss' : 'challenge')?.scrollIntoView({behavior:'instant'});
+    }
+  }, [initial.shared]);
+  const [draft, setDraft] = useState<Draft>(() => {
+    const fallback = {
     ...draftOf(initial.run),
+    boss: !initial.shared && Object.hasOwn(BOSSES, opponent) ? opponent : initial.run.boss,
     heals: initial.shared ? String(initial.run.heals) : '',
     revives: initial.shared ? String(initial.run.revives) : '',
     cleared: false,
-  }));
+    };
+    return initial.shared || initial.error ? fallback : restoreDraft(fallback,opponent);
+  });
   const [record, setRecord] = useState(initial.run);
   const [source, setSource] = useState<'shared' | 'example' | 'own'>(initial.shared ? 'shared' : 'example');
   const [edited, setEdited] = useState(false);
@@ -49,7 +74,8 @@ export function ScoreApp() {
   const revision = useRef(0);
   const busy = useRef(false);
   const controller = useRef<AbortController | null>(null);
-  const result = evaluate(record);
+  const tier = difficulty(draft.boss);
+  const result = evaluate(record, source === 'shared' && initial.legacy);
   useEffect(() => () => controller.current?.abort(), []);
 
   useEffect(() => {
@@ -62,11 +88,14 @@ export function ScoreApp() {
 
   function update(patch: Partial<Draft>) {
     revision.current += 1;
+    setSaved('');
     setEdited(true);
     setFallbackLink('');
     setContribution('');
     setShareStatus('');
-    setDraft(previous => ({ ...previous, ...patch }));
+    const next = { ...draft, ...patch };
+    setDraft(next);
+    if (!initial.shared) remember(next);
     setError('');
     setCanContribute(false);
   }
@@ -82,6 +111,9 @@ export function ScoreApp() {
       setError(cause instanceof Error ? cause.message : 'Check your inputs.');
       return;
     }
+    if (!initial.shared) remember(draft);
+    setSaved('');
+    track('score_calculated',run.boss);
     setRecord(run);
     setSource('own');
     setEdited(false);
@@ -89,9 +121,16 @@ export function ScoreApp() {
     setShareStatus('');
     setFallbackLink('');
     revision.current += 1;
-    setCanContribute(true);
+    setCanContribute(tier.ranked);
     setContribution('');
     controller.current?.abort();
+    if (!tier.ranked || location.protocol === 'file:') {
+      controller.current = null;
+      setPending(false);
+      setCanContribute(false);
+      setRank(tier.ranked ? 'Offline preview. Rankings require the live site.' : 'Practice clear · unranked');
+      return;
+    }
     const requestController = new AbortController();
     controller.current = requestController;
     setPending(true);
@@ -138,6 +177,9 @@ export function ScoreApp() {
       if (response.status === 429) throw Error('Contribution limit reached. Keep calculating freely; save again later.');
       if (!response.ok) throw Error('Could not save. Your score and card are still available.');
       const data = await response.json();
+      if (data.scoring_version !== 2 || data.score !== evaluate(run).score)
+        throw Error('Scoring rules changed. Refresh before comparing this result.');
+      if(data.submission==='saved')track('score_submitted',run.boss);
       const text = rankingText(data);
       if (revision.current === submittedRevision) {
         setRank(text);
@@ -160,9 +202,10 @@ export function ScoreApp() {
   async function share() {
     if (!canShare) return;
     const sharedRevision = revision.current;
-    const link = recordLink(record);
+    const link = recordLink(record, result.legacy);
     try {
       await navigator.clipboard.writeText(link);
+      track('link_copied',record.boss);
       if (revision.current !== sharedRevision) return;
       setFallbackLink('');
       setShareStatus('Record link copied.');
@@ -178,6 +221,7 @@ export function ScoreApp() {
     setSaving(true);
     try {
       await downloadCard(record, result, rank);
+      track('card_downloaded',record.boss);
       setShareStatus('Your card image is ready. Check your downloads.');
     } catch {
       setShareStatus('Could not create the image. Try copying the record link.');
@@ -187,12 +231,17 @@ export function ScoreApp() {
   return (
     <section id="challenge" className="workspace">
       <div className="input-panel">
-        <div className="section-label"><span>01 — THE RUN</span><span>BOSS REMATCHES ONLY</span></div>
+        <div className="section-label"><span>01 — THE RUN</span><span>{tier.ranked ? 'REMATCH' : 'PRACTICE'}</span></div>
         <h2>How did you prevail?</h2>
-        <p className="muted">Tell the story of one successful boss rematch.</p>
+        <p className="muted">Choose an opponent to see how difficulty affects your grade.</p>
+        {task && opponent===draft.boss && <p className="goal"><strong>{task.title}</strong> · {task.hint}</p>}
         <form id="run-form" onSubmit={submit} aria-busy={pending}>
           <fieldset style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
-            <BossSelector value={draft.boss} onChange={boss => update({ boss })} />
+            <BossSelector value={draft.boss} onChange={boss => {track('boss_selected',boss);update({ boss, cleared: false })}} />
+            <div className="tierInfo" aria-live="polite">
+              <Stars count={tier.stars}/> −{tier.heal} per heal · −{tier.revive} per resurrection
+              <a href="#rules">View rules ↘</a>
+            </div>
             <div className="field-title">Challenge conditions <span>Recorded as separate badges</span></div>
             <label className="toggle-row">
               <div><strong>Charmless</strong><small>You returned Kuro’s Charm</small></div>
@@ -227,34 +276,40 @@ export function ScoreApp() {
               <label><input type="checkbox" name="prosthetic" checked={draft.prosthetic} onChange={e => update({ prosthetic: e.target.checked })} /> Prosthetic tools</label>
               <label><input type="checkbox" name="art" checked={draft.art} onChange={e => update({ art: e.target.checked })} /> Combat Arts</label>
             </div>
-            <label className="confirm"><input type="checkbox" name="cleared" required checked={draft.cleared} onChange={e => update({ cleared: e.target.checked })} /> I defeated this boss in Reflection of Strength.</label>
+            <label className="confirm"><input type="checkbox" name="cleared" required checked={draft.cleared} onChange={e => update({ cleared: e.target.checked })} /> {tier.ranked ? 'I defeated this boss in Reflection of Strength.' : 'I completed this fight (unranked practice).'}</label>
             <button type="submit" className="primary" >Reveal my record <span>→</span></button>
           </fieldset>
           <p id="error" role="alert">{error}</p>
-          <p className="fine">Calculate as often as you like. Reveal only looks up rankings; use Contribute to add this clear to community statistics.</p>
+          <p className="fine">{tier.ranked ? 'Reveal calculates your grade. Only Contribute saves a clear.' : 'Practice cards can be shared. They do not enter community rankings.'}</p>
         </form>
       </div>
       <div className="output-panel">
         <div className="section-label"><span>02 — THE PROOF</span><span>{edited && source !== 'example' ? 'PREVIOUS RESULT' : label}</span></div>
         <ResultCard run={record} result={result} rank={rank} heading={heading} example={source === 'example'} />
+        {source==='own' && !edited && <div className="localSave">
+          {task && opponent===record.boss && <p>{task.test(record)?'Challenge complete':'Challenge missed'} · {task.title}</p>}
+          {best[record.boss] && <p>Personal best · {evaluate(best[record.boss]).score}/100</p>}
+          <button className="cta" disabled={!!saved} onClick={()=>{const result=savePersonalBest(record);track('progress_saved',record.boss); savedRun.current=result.run; setSaved(result.message)}}>{saved || 'Save to My progress'}</button>
+          <p role="status">{session.name?(session.status==='saving'?'Saving…':session.status==='error'?'Not synced':'Account progress'):memoryOnly()?'Session only':'Stored on this browser only'} · <a href="#progress">View progress →</a></p>
+        </div>}
         <div className="explanation">
           <h3>Behind your grade</h3>
-          <p>100 base points − {record.heals} healing uses × 5 − {record.revives} resurrections × 15 = {result.score} points{result.score === 0 ? ' (minimum 0)' : ''}. Grade {result.grade}.</p>
+          <p>100 base points − {record.heals} healing uses × {result.heal} − {record.revives} resurrections × {result.revive} = {result.score} points{result.score === 0 ? ' (minimum 0)' : ''}. Grade {result.grade}.</p>
           <p className="muted">Charmless and Demon Bell are separate challenge badges. Zero healing does not mean a no-hit run.</p>
         </div>
-        <div className="contribution-panel">
+        {result.ranked && tier.ranked && location.protocol !== 'file:' && <div className="contribution-panel">
           <button type="button" className="primary" onClick={contribute} disabled={!canContribute || contributing || pending}>
             {contributing ? 'Contributing…' : 'Contribute this clear'}
           </button>
           <p className="fine">Only contribute a real completed rematch. Up to 60 new records per browser per hour by default; exact repeats count once within 24 hours.</p>
           <p role="status">{contribution}</p>
-        </div>
+        </div>}
         {!canShare && <p className="fine" role="status">{source === 'example'
           ? 'Enter your clear and select Reveal to share your own card.'
           : 'Your inputs changed. Reveal the updated result to share it.'}</p>}
         <div className="share-actions">
           <button type="button" onClick={save} disabled={!canShare || saving}>{saving ? 'Creating image…' : '↓ Download card'}</button>
-          <button type="button" onClick={share} disabled={!canShare}>↗ Copy record link</button>
+          {location.protocol!=='file:' && <button type="button" onClick={share} disabled={!canShare}>↗ Copy record link</button>}
         </div>
         <p role="status" className="fine">{shareStatus}</p>
         {fallbackLink && <input aria-label="Record link" readOnly value={fallbackLink} onFocus={e => e.target.select()} style={{ width: '100%' }} />}

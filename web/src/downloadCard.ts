@@ -23,7 +23,7 @@ export async function downloadCard(run: Run, result: Result, rank: string): Prom
   context.drawImage(mark, 1030, 55, 100, 100);
   context.fillStyle = '#b3cbc5';
   context.font = '20px Arial';
-  context.fillText('SEKIRO / REFLECTION OF STRENGTH', 70, 95);
+  context.fillText(result.ranked ? 'SEKIRO / REFLECTION OF STRENGTH' : 'SEKIRO / UNRANKED PRACTICE', 70, 95);
   context.fillStyle = '#e4ece1';
   context.font = '48px Georgia';
   context.fillText(result.boss, 70, 180, 1040);
@@ -34,7 +34,7 @@ export async function downloadCard(run: Run, result: Result, rank: string): Prom
   context.font = '36px Georgia';
   context.fillText(result.title, 300, 300, 800);
   context.font = '22px Arial';
-  context.fillText('Performance grade · Prototype rules v0.1', 300, 350);
+  context.fillText(result.legacy ? 'Legacy score · v1' : 'Difficulty '+ '★'.repeat(result.stars) + '☆'.repeat(5-result.stars) + ' · v2', 300, 350);
   context.fillText(badges(run).join(' / '), 70, 485);
   context.fillText(`Healing: ${run.heals} uses     Resurrections: ${run.revives}     Score: ${result.score}/100`, 70, 540);
   context.font = '19px Arial';
